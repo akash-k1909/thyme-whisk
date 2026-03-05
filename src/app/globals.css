@@ -4,10 +4,9 @@
   --font-heading: var(--font-playfair);
   --font-body: var(--font-inter);
 
-  --color-primary: #0F0F0F;
-  --color-secondary: #F5F5F5;
+  --color-primary: #0B0B0B;
   --color-accent-gold: #C89B3C;
-  --color-accent-brown: #7A5C3E;
+  --color-secondary: #7A5C3E;
 
   --color-text-light: #F5F5F5;
   --color-text-dark: #171717;

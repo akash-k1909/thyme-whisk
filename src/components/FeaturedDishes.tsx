@@ -9,28 +9,28 @@ const featuredDishes = [
         name: "Truffle Mushroom Pasta",
         description: "Handmade fettuccine, wild mushrooms, creamy truffle sauce, aged parmesan.",
         price: "₹650",
-        image: "https://images.unsplash.com/photo-1626844131082-256783844137?q=80&w=1000&auto=format&fit=crop",
+        image: "https://picsum.photos/seed/f1/1000/1000",
     },
     {
         id: 2,
         name: "Paneer Steak",
         description: "Grilled cottage cheese steak, herb mash, roasted vegetables, pepper jus.",
         price: "₹550",
-        image: "https://plus.unsplash.com/premium_photo-1669830509618-2ecbe73bbbc2?q=80&w=1000&auto=format&fit=crop",
+        image: "https://picsum.photos/seed/f2/1000/1000",
     },
     {
         id: 3,
         name: "Loaded Nachos",
         description: "Crispy corn tortillas, melted cheddar, jalapenos, fresh salsa, sour cream.",
         price: "₹450",
-        image: "https://images.unsplash.com/photo-1549488344-c6a65df19f07?q=80&w=1000&auto=format&fit=crop",
+        image: "https://picsum.photos/seed/f3/1000/1000",
     },
     {
         id: 4,
         name: "Signature Mocktails",
         description: "Our signature blend of fresh tropical fruits, mint, and sparkling soda.",
         price: "₹350",
-        image: "https://images.unsplash.com/photo-1536935338788-846bb9981813?q=80&w=1000&auto=format&fit=crop",
+        image: "https://picsum.photos/seed/f4/1000/1000",
     },
 ];
 

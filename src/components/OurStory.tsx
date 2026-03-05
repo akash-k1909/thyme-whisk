@@ -1,121 +1,105 @@
 "use client";
 
-import { motion } from "framer-motion";
-import Image from "next/image";
+import { useRef } from "react";
+import { motion, useScroll, useTransform } from "framer-motion";
 
 export default function OurStory() {
+    const containerRef = useRef<HTMLElement>(null);
+
+    const { scrollYProgress } = useScroll({
+        target: containerRef,
+        offset: ["start start", "end end"]
+    });
+
+    // Background slow zoom effect based on scroll
+    const bgScale = useTransform(scrollYProgress, [0, 1], [1, 1.15]);
+    const bgOpacity = useTransform(scrollYProgress, [0, 0.2, 0.8, 1], [0.3, 0.6, 0.6, 0.3]);
+
+    // First text block animations
+    const text1Y = useTransform(scrollYProgress, [0, 0.3], [100, 0]);
+    const text1Opacity = useTransform(scrollYProgress, [0, 0.15, 0.3, 0.4], [0, 1, 1, 0]);
+
+    // Second text block animations
+    const text2Y = useTransform(scrollYProgress, [0.3, 0.6], [100, 0]);
+    const text2Opacity = useTransform(scrollYProgress, [0.3, 0.45, 0.6, 0.7], [0, 1, 1, 0]);
+
+    // Third text block animations
+    const text3Y = useTransform(scrollYProgress, [0.6, 0.9], [100, 0]);
+    const text3Opacity = useTransform(scrollYProgress, [0.6, 0.8, 1], [0, 1, 1]);
+
     return (
-        <section id="about" className="py-24 bg-[var(--color-primary)] overflow-hidden relative">
-            <div className="container mx-auto px-6 max-w-7xl">
-                <div className="flex flex-col lg:flex-row items-center gap-16 lg:gap-24">
+        <section
+            ref={containerRef}
+            id="about"
+            className="relative w-full h-[300vh] bg-[#0B0B0B]"
+        >
+            {/* Sticky Background Image Container */}
+            <div className="sticky top-0 w-full h-screen overflow-hidden">
+                <motion.div
+                    className="absolute inset-0 w-full h-full bg-cover bg-center"
+                    style={{
+                        backgroundImage: "url('https://picsum.photos/seed/storybg/2070/1380')",
+                        scale: bgScale,
+                        opacity: bgOpacity
+                    }}
+                />
+                {/* Dark vignettes for blending with adjacent sections */}
+                <div className="absolute inset-0 bg-gradient-to-b from-[#0B0B0B] via-transparent to-[#0B0B0B] opacity-90" />
+            </div>
 
-                    {/* Images Grid */}
-                    <div className="w-full lg:w-1/2 relative">
-                        <div className="grid grid-cols-2 gap-4 md:gap-6 relative z-10">
-                            <motion.div
-                                initial={{ opacity: 0, y: 30 }}
-                                whileInView={{ opacity: 1, y: 0 }}
-                                viewport={{ once: true }}
-                                transition={{ duration: 0.8 }}
-                                className="space-y-4 md:space-y-6 mt-12 md:mt-16"
-                            >
-                                <div className="relative h-64 md:h-80 w-full rounded-sm overflow-hidden">
-                                    <Image
-                                        src="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?q=80&w=1000&auto=format&fit=crop"
-                                        alt="Restaurant Interior"
-                                        fill
-                                        className="object-cover"
-                                    />
-                                </div>
-                                <div className="relative h-48 md:h-56 w-full rounded-sm overflow-hidden">
-                                    <Image
-                                        src="https://images.unsplash.com/photo-1559339352-11d035aa65de?q=80&w=1000&auto=format&fit=crop"
-                                        alt="Chef cooking"
-                                        fill
-                                        className="object-cover"
-                                    />
-                                </div>
-                            </motion.div>
+            {/* Parallax Scrolling Content Overlay */}
+            <div className="absolute top-0 left-0 w-full h-[300vh] pointer-events-none">
 
-                            <motion.div
-                                initial={{ opacity: 0, y: 30 }}
-                                whileInView={{ opacity: 1, y: 0 }}
-                                viewport={{ once: true }}
-                                transition={{ delay: 0.2, duration: 0.8 }}
-                                className="space-y-4 md:space-y-6 mb-12 md:mb-16"
-                            >
-                                <div className="relative h-48 md:h-56 w-full rounded-sm overflow-hidden">
-                                    <Image
-                                        src="https://images.unsplash.com/photo-1600891964092-4316c288032e?q=80&w=1000&auto=format&fit=crop"
-                                        alt="Plated steak"
-                                        fill
-                                        className="object-cover"
-                                    />
-                                </div>
-                                <div className="relative h-64 md:h-80 w-full rounded-sm overflow-hidden">
-                                    <Image
-                                        src="https://images.unsplash.com/photo-1505826759037-ea0625c27711?q=80&w=1000&auto=format&fit=crop"
-                                        alt="Elegant table setup"
-                                        fill
-                                        className="object-cover"
-                                    />
-                                </div>
-                            </motion.div>
-                        </div>
-                        {/* Background decorative blob */}
-                        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-96 h-96 bg-[var(--color-accent-gold)]/10 rounded-full blur-3xl -z-0" />
-                    </div>
-
-                    {/* Text Content */}
+                {/* Step 1 */}
+                <div className="absolute top-[50vh] w-full flex justify-center px-4">
                     <motion.div
-                        initial={{ opacity: 0, x: 30 }}
-                        whileInView={{ opacity: 1, x: 0 }}
-                        viewport={{ once: true }}
-                        transition={{ delay: 0.3, duration: 0.8 }}
-                        className="w-full lg:w-1/2 text-center lg:text-left"
+                        style={{ y: text1Y, opacity: text1Opacity }}
+                        className="max-w-4xl text-center"
                     >
-                        <span className="text-[var(--color-accent-gold)] font-medium tracking-[0.2em] uppercase text-sm mb-4 block">
-                            Our Story
+                        <span className="text-[#C89B3C] font-medium tracking-[0.3em] uppercase text-sm mb-6 block drop-shadow-lg">
+                            The Essence
                         </span>
-                        <h2 className="text-4xl md:text-5xl lg:text-6xl font-heading font-bold text-white mb-8 leading-tight">
-                            A Culinary Journey of <br />
-                            <span className="text-transparent bg-clip-text bg-gradient-to-r from-[var(--color-accent-gold)] to-[var(--color-accent-brown)]">
-                                Taste & Elegance
-                            </span>
+                        <h2 className="text-4xl md:text-6xl lg:text-7xl font-heading font-bold text-white leading-tight drop-shadow-2xl">
+                            At Thyme & Whisk, <br />
+                            <span className="text-transparent bg-clip-text bg-gradient-to-r from-white to-gray-500">
+                                every dish is crafted
+                            </span> <br />
+                            like a piece of art.
                         </h2>
+                    </motion.div>
+                </div>
 
-                        <div className="space-y-6 text-gray-400 font-light leading-relaxed mb-10 text-lg">
-                            <p>
-                                Thyme & Whisk is a modern dining destination where culinary creativity meets a warm and inviting atmosphere.
-                            </p>
-                            <p>
-                                Inspired by the luxury cafes of Hyderabad, our chefs craft each dish with fresh, locally-sourced ingredients and artistic presentation to deliver a memorable botanical experience. Every plate tells a story of passion, tradition, and modern innovation.
-                            </p>
-                        </div>
+                {/* Step 2 */}
+                <div className="absolute top-[150vh] w-full flex justify-center px-4">
+                    <motion.div
+                        style={{ y: text2Y, opacity: text2Opacity }}
+                        className="max-w-3xl text-center"
+                    >
+                        <p className="text-2xl md:text-4xl font-heading font-light leading-relaxed text-gray-200 drop-shadow-lg">
+                            "Our chefs combine fresh ingredients with boundless creativity to create unforgettable dining moments that linger long after the last bite."
+                        </p>
+                    </motion.div>
+                </div>
 
-                        <div className="grid grid-cols-2 md:grid-cols-3 gap-8 mb-10 border-t border-white/10 pt-10">
-                            <div>
-                                <h4 className="text-3xl font-heading font-bold text-white mb-2">15+</h4>
-                                <p className="text-sm text-[var(--color-accent-gold)] uppercase tracking-wider">Years Exp.</p>
-                            </div>
-                            <div>
-                                <h4 className="text-3xl font-heading font-bold text-white mb-2">50+</h4>
-                                <p className="text-sm text-[var(--color-accent-gold)] uppercase tracking-wider">Signature Dishes</p>
-                            </div>
-                            <div className="hidden md:block">
-                                <h4 className="text-3xl font-heading font-bold text-white mb-2">10k+</h4>
-                                <p className="text-sm text-[var(--color-accent-gold)] uppercase tracking-wider">Happy Guests</p>
-                            </div>
-                        </div>
-
+                {/* Step 3 */}
+                <div className="absolute top-[250vh] w-full flex flex-col items-center px-4">
+                    <motion.div
+                        style={{ y: text3Y, opacity: text3Opacity }}
+                        className="max-w-2xl text-center flex flex-col items-center pointer-events-auto"
+                    >
+                        <h3 className="text-3xl md:text-5xl font-heading text-white mb-8 drop-shadow-xl">
+                            Elevate Your Senses
+                        </h3>
+                        <div className="w-1px h-24 bg-gradient-to-b from-[#C89B3C] to-transparent mb-10 mx-auto" style={{ width: '1px' }} />
                         <a
                             href="#reservations"
-                            className="inline-block px-8 py-4 bg-transparent border border-[var(--color-accent-gold)] text-[var(--color-accent-gold)] hover:bg-[var(--color-accent-gold)] hover:text-[var(--color-primary)] font-semibold text-sm uppercase tracking-widest transition-all duration-300 rounded-sm"
+                            className="inline-block px-10 py-4 bg-transparent border border-[#C89B3C] text-[#C89B3C] hover:bg-[#C89B3C] hover:text-black font-semibold text-sm uppercase tracking-[0.2em] transition-all duration-500 rounded-none backdrop-blur-sm"
                         >
-                            Book Your Table
+                            Discover More
                         </a>
                     </motion.div>
                 </div>
+
             </div>
         </section>
     );
